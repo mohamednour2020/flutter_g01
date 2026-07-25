@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 class HomeWidget extends StatefulWidget {
-  String name;
-  String description;
-  String price;
+  String? name;
+  String? description;
+  String? price;
   Color? color;
 
   HomeWidget({
@@ -56,11 +56,12 @@ class _HomeWidgetState extends State<HomeWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  widget.name,
+                  widget.name??"",
+                  maxLines: 1,
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 Text(
-                  widget.description,
+                  widget.description??"",
                   maxLines: 2,
                   style: TextStyle(
                     fontWeight: FontWeight.w300,
@@ -72,7 +73,7 @@ class _HomeWidgetState extends State<HomeWidget> {
           ),
           SizedBox(width: 12),
           Text(
-            "$widget.price\$",
+            widget.price??"",
             style: TextStyle(
               fontWeight: FontWeight.bold,
               color: Colors.blueAccent,

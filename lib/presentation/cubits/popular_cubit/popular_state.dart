@@ -8,7 +8,7 @@ class PopularInitial extends PopularState {}
 class PopularLoading extends PopularState {}
 
 class PopularSuccess extends PopularState {
-  final PopularResponseModel response;
+  final List<PopularResponseModel> response;
   PopularSuccess(this.response);
 }
 

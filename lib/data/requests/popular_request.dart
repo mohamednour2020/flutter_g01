@@ -5,6 +5,7 @@ import 'package:flutter_g01/domain/models/popular_response_model.dart';
 
 class ApiException implements Exception {
   final String message;
+
   ApiException(this.message);
 
   @override
@@ -18,20 +19,19 @@ class ApiService {
   final Dio _dio;
 
   ApiService({Dio? dio})
-      : _dio = dio ??
-      Dio(
-        BaseOptions(
-          baseUrl: _baseUrl,
-          connectTimeout: const Duration(seconds: 15),
-          receiveTimeout: const Duration(seconds: 15),
-          queryParameters: {
-            'api_key': _apiKey,
-          },
-        ),
-      );
+    : _dio =
+          dio ??
+          Dio(
+            BaseOptions(
+              baseUrl: _baseUrl,
+              connectTimeout: const Duration(seconds: 15),
+              receiveTimeout: const Duration(seconds: 15),
+              queryParameters: {'api_key': _apiKey},
+            ),
+          );
 
   // ✅ رجّعنا Future<PopularResponseModel> مش List منه
-  Future<PopularResponseModel> getPopularPeople({int page = 1}) async {
+  Future<List<PopularResponseModel>> getPopularPeople({int page = 1}) async {
     try {
       final response = await _dio.get(
         '/person/popular',
@@ -39,13 +39,16 @@ class ApiService {
       );
 
       if (response.statusCode == 200) {
-        log(response.statusCode.toString(), name: "status code is:");
-        log(response.data.toString(), name: "response is:");
         // ✅ fromJson بترجع Object واحد فيه results جواه
-        return PopularResponseModel.fromJson(response.data);
+        List<dynamic> resultToJson = response.data["results"];
+
+        return resultToJson
+            .map((item) => PopularResponseModel.fromJson(item))
+            .toList();
       } else {
         throw ApiException(
-            'فشل تحميل البيانات، كود الخطأ: ${response.statusCode}');
+          'فشل تحميل البيانات، كود الخطأ: ${response.statusCode}',
+        );
       }
     } on DioException catch (e) {
       if (e.type == DioExceptionType.connectionTimeout ||
@@ -55,7 +58,8 @@ class ApiService {
         throw ApiException('لا يوجد اتصال بالإنترنت');
       } else if (e.response != null) {
         throw ApiException(
-            'خطأ من السيرفر (${e.response?.statusCode}): ${e.response?.statusMessage}');
+          'خطأ من السيرفر (${e.response?.statusCode}): ${e.response?.statusMessage}',
+        );
       } else {
         throw ApiException('حدث خطأ غير متوقع: ${e.message}');
       }

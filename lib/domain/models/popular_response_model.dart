@@ -1,13 +1,4 @@
 class PopularResponseModel {
-  bool? adult;
-  num? gender;
-  num? id;
-  String? knownForDepartment;
-  String? name;
-  String? originalName;
-  num? popularity;
-  String? profilePath;
-  List<KnownFor>? knownFor;
   PopularResponseModel({
       this.adult, 
       this.gender, 
@@ -35,8 +26,34 @@ class PopularResponseModel {
       });
     }
   }
-
-
+  bool? adult;
+  num? gender;
+  num? id;
+  String? knownForDepartment;
+  String? name;
+  String? originalName;
+  num? popularity;
+  String? profilePath;
+  List<KnownFor>? knownFor;
+PopularResponseModel copyWith({  bool? adult,
+  num? gender,
+  num? id,
+  String? knownForDepartment,
+  String? name,
+  String? originalName,
+  num? popularity,
+  String? profilePath,
+  List<KnownFor>? knownFor,
+}) => PopularResponseModel(  adult: adult ?? this.adult,
+  gender: gender ?? this.gender,
+  id: id ?? this.id,
+  knownForDepartment: knownForDepartment ?? this.knownForDepartment,
+  name: name ?? this.name,
+  originalName: originalName ?? this.originalName,
+  popularity: popularity ?? this.popularity,
+  profilePath: profilePath ?? this.profilePath,
+  knownFor: knownFor ?? this.knownFor,
+);
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['adult'] = adult;
@@ -60,105 +77,105 @@ class KnownFor {
       this.adult, 
       this.backdropPath, 
       this.id, 
-      this.title, 
-      this.originalTitle, 
+      this.name, 
+      this.originalName, 
       this.overview, 
       this.posterPath, 
       this.mediaType, 
       this.originalLanguage, 
       this.genreIds, 
       this.popularity, 
-      this.releaseDate, 
+      this.firstAirDate, 
       this.softcore, 
-      this.video, 
       this.voteAverage, 
-      this.voteCount,});
+      this.voteCount, 
+      this.originCountry,});
 
   KnownFor.fromJson(dynamic json) {
     adult = json['adult'];
     backdropPath = json['backdrop_path'];
     id = json['id'];
-    title = json['title'];
-    originalTitle = json['original_title'];
+    name = json['name'];
+    originalName = json['original_name'];
     overview = json['overview'];
     posterPath = json['poster_path'];
     mediaType = json['media_type'];
     originalLanguage = json['original_language'];
     genreIds = json['genre_ids'] != null ? json['genre_ids'].cast<num>() : [];
     popularity = json['popularity'];
-    releaseDate = json['release_date'];
+    firstAirDate = json['first_air_date'];
     softcore = json['softcore'];
-    video = json['video'];
     voteAverage = json['vote_average'];
     voteCount = json['vote_count'];
+    originCountry = json['origin_country'] != null ? json['origin_country'].cast<String>() : [];
   }
   bool? adult;
   String? backdropPath;
   num? id;
-  String? title;
-  String? originalTitle;
+  String? name;
+  String? originalName;
   String? overview;
   String? posterPath;
   String? mediaType;
   String? originalLanguage;
   List<num>? genreIds;
   num? popularity;
-  String? releaseDate;
+  String? firstAirDate;
   bool? softcore;
-  bool? video;
   num? voteAverage;
   num? voteCount;
+  List<String>? originCountry;
 KnownFor copyWith({  bool? adult,
   String? backdropPath,
   num? id,
-  String? title,
-  String? originalTitle,
+  String? name,
+  String? originalName,
   String? overview,
   String? posterPath,
   String? mediaType,
   String? originalLanguage,
   List<num>? genreIds,
   num? popularity,
-  String? releaseDate,
+  String? firstAirDate,
   bool? softcore,
-  bool? video,
   num? voteAverage,
   num? voteCount,
+  List<String>? originCountry,
 }) => KnownFor(  adult: adult ?? this.adult,
   backdropPath: backdropPath ?? this.backdropPath,
   id: id ?? this.id,
-  title: title ?? this.title,
-  originalTitle: originalTitle ?? this.originalTitle,
+  name: name ?? this.name,
+  originalName: originalName ?? this.originalName,
   overview: overview ?? this.overview,
   posterPath: posterPath ?? this.posterPath,
   mediaType: mediaType ?? this.mediaType,
   originalLanguage: originalLanguage ?? this.originalLanguage,
   genreIds: genreIds ?? this.genreIds,
   popularity: popularity ?? this.popularity,
-  releaseDate: releaseDate ?? this.releaseDate,
+  firstAirDate: firstAirDate ?? this.firstAirDate,
   softcore: softcore ?? this.softcore,
-  video: video ?? this.video,
   voteAverage: voteAverage ?? this.voteAverage,
   voteCount: voteCount ?? this.voteCount,
+  originCountry: originCountry ?? this.originCountry,
 );
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['adult'] = adult;
     map['backdrop_path'] = backdropPath;
     map['id'] = id;
-    map['title'] = title;
-    map['original_title'] = originalTitle;
+    map['name'] = name;
+    map['original_name'] = originalName;
     map['overview'] = overview;
     map['poster_path'] = posterPath;
     map['media_type'] = mediaType;
     map['original_language'] = originalLanguage;
     map['genre_ids'] = genreIds;
     map['popularity'] = popularity;
-    map['release_date'] = releaseDate;
+    map['first_air_date'] = firstAirDate;
     map['softcore'] = softcore;
-    map['video'] = video;
     map['vote_average'] = voteAverage;
     map['vote_count'] = voteCount;
+    map['origin_country'] = originCountry;
     return map;
   }
 

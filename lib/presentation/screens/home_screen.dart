@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_g01/presentation/cubits/popular_cubit/popular_cubit.dart';
 import 'package:flutter_g01/presentation/widgets/home_widget.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 
@@ -23,6 +25,13 @@ class _MyHomePageState extends State<MyHomePage> {
       // called again, and so nothing would appear to happen.
       _counter++;
     });
+  }
+
+  @override
+  @override
+  void initState() {
+    BlocProvider.of<PopularCubit>(context).getPopularPeople();
+    super.initState();
   }
 
   @override
@@ -60,36 +69,48 @@ class _MyHomePageState extends State<MyHomePage> {
         centerTitle: true,
         backgroundColor: Colors.white,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Text(
-              "Good Morning ${widget.userName}",
-              style: TextStyle(
-                fontSize: 20,
-                color: Colors.blueAccent,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            Expanded(
-              child: ListView.separated(
-                itemBuilder: (context, index) {
-                  return HomeWidget(
-                    name: 'Pizza',
-                    description: 'cheese pizza with hot sauce',
-                    price: '50',
-                    color: Colors.blueAccent,
-                  );
-                },
-                separatorBuilder: (context, index) {
-                  return SizedBox(height: 16);
-                },
-                itemCount: 5,
-              ),
-            ),
-          ],
-        ),
+      body: BlocBuilder<PopularCubit, PopularState>(
+        builder: (context, state) {
+          return state is PopularError
+              ? Center(child: Text(state.message))
+              : state is PopularLoading
+              ? Center(child: CircularProgressIndicator())
+              : state is PopularSuccess
+              ? Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      Text(
+                        "Good Morning ${widget.userName}",
+                        style: TextStyle(
+                          fontSize: 20,
+                          color: Colors.blueAccent,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Expanded(
+                        child: ListView.separated(
+                          itemBuilder: (context, index) {
+                            return HomeWidget(
+                              name: state.response[index].name ?? "-",
+                              description:
+                                  state.response[index].knownForDepartment ??
+                                  "-",
+                              price: state.response[index].originalName ?? "-",
+                              color: Colors.blueAccent,
+                            );
+                          },
+                          separatorBuilder: (context, index) {
+                            return SizedBox(height: 16);
+                          },
+                          itemCount: state.response.length,
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : SizedBox();
+        },
       ),
 
       floatingActionButton: FloatingActionButton(
